@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vini — TheCosmicError_X</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Audiowide&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Orbitron', 'Audiowide', sans-serif;
+      color: #e6f0ff;
+      background: radial-gradient(ellipse at bottom, rgba(10,8,20,0.85) 0%, rgba(6,5,12,0.95) 60%), url('IMG/XRsP75.gif') no-repeat center/cover fixed;
+      overflow:hidden;
+    }
+
+    .stars, .stars::after{
+      position:fixed;inset:0;content:"";pointer-events:none;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 3px 3px;
+      opacity:0.08;
+    }
+    .stars::after{background-size:6px 6px;opacity:0.04;filter:blur(1px)}
+
+    .nebula{
+      position:fixed;inset:-10% -20% auto auto;width:60%;height:60%;pointer-events:none;
+      background: radial-gradient(closest-side at 10% 20%, rgba(255,45,85,0.22), transparent 20%), radial-gradient(closest-side at 80% 80%, rgba(120,60,255,0.18), transparent 25%);
+      filter:blur(40px);opacity:0.6;
+    }
+
+    .card{
+      position: absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:min(880px,92vw);padding:36px;border-radius:20px;
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, rgba(16,12,28,0.36), rgba(6,5,12,0.6));
+      text-align:center;
+    }
+
+    /* ✨ TÍTULO MUDANDO DE COR ✨ */
+    h1{
+      font-size: clamp(28px, 5vw, 56px);
+      margin-bottom:6px;
+      font-weight:800;
+      animation: colorShift 4s infinite linear;
+    }
+
+    @keyframes colorShift{
+      0%{color:#ff7b9d}
+      25%{color:#ffefef}
+      50%{color:#9b6bff}
+      75%{color:#7de0ff}
+      100%{color:#ff7b9d}
+    }
+
+    .subtitle{color:#cbd6ffaa;margin-bottom:18px}
+
+    .location{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:14px;color:#ffd6e1}
+
+    .icons{margin-top:18px;display:flex;gap:14px;justify-content:center;align-items:center}
+    .icon-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.02);cursor:pointer}
+
+    .player{margin-top:20px;display:flex;gap:12px;align-items:center;justify-content:center}
+
+    .play{
+      width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+      background-size:cover;background-position:center;
+      cursor:pointer;border:none;
+    }
+
+    .progress{width:420px;max-width:58vw;background:rgba(255,255,255,0.04);height:8px;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ff7b9d,#9b6bff)}
+
+    .footer{margin-top:18px;font-size:13px;color:#ced8ff88}
+
+    @media (max-width:600px){.card{padding:20px;border-radius:14px}.progress{display:none}}
+
+    @keyframes discspin{from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+    .spin{animation:discspin 4s linear infinite;}
+
+    body { cursor: url('images/star-cursor.png'), auto; }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="nebula"></div>
+
+  <main class="card">
+    <h1>Vini — TheCosmicError_X</h1>
+
+    <div class="subtitle">A vibe dark & cosmic — música, arte, breu estelar e um pouco caótico...</div>
+
+    <div class="location">📍 São Paulo · BR</div>
+
+    <div class="icons">
+      <a class="icon-btn" href="https://www.tiktok.com/@vinicius17760" target="_blank">tiktok</a>
+      <a class="icon-btn" href="#">gallery</a>
+    </div>
+
+    <div class="player">
+      <button id="backBtn" class="icon-btn" style="padding:8px 12px;">⏮</button>
+      <button class="play" id="playBtn" style="background-image:url('IMG/Kaleb (1).jpeg');"></button>
+      <button id="nextBtn" class="icon-btn" style="padding:8px 12px;">⏭</button>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+    </div>
+
+    <div class="footer">apenas um cara ferrado na vida ai</div>
+
+    <div style="position:absolute; right:20px; bottom:20px; width:260px; font-size:13px; color:#e6f0ff77; text-align:right; line-height:1.3;">
+      gosto de jogar, ouvir muitas músicas, gosto de muita coisa aí,<br>
+      mas é isso mano… se quiser saber mais vai ter que ir atrás
+    </div>
+  </main>
+
+  <audio id="audio" src="IMG/SpotiDownloader.com - QUEM_ - 4KGuto.mp3" preload="auto" loop></audio>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    function updateProgress(){
+      if(!audio.duration) return;
+      progressBar.style.width = (audio.currentTime / audio.duration) * 100 + '%';
+    }
+
+    playBtn.addEventListener('click', () => {
+      if(audio.paused){
+        audio.play();
+        playBtn.classList.add('spin');
+      } else {
+        audio.pause();
+        playBtn.classList.remove('spin');
+      }
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+    });
+
+    audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('ended', () => {
+      playBtn.classList.remove('spin');
+      progressBar.style.width = '0%';
+    });
+  </script>
+
+</body>
+</html>
+
